@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FilmFree</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#/" class="active">Početna</a></li>
+      <li><a href="#/gallery">Galerija</a></li>
+      <li><a href="#/movies">Filmovi</a></li>
+      <li><a href="#/about">O nama</a></li>
+      <li><a href="#/contact">Kontakt</a></li>
+    </ul>
+  </nav>
+  <main id="app"></main>
+  <footer>© 2025 FilmFree</footer>
+
+  <script>
+    const routes = {
+      '/': `<section class='hero'><div class='intro'><h1>Dobrodošli na FilmFree</h1><p>Najbolji izbor filmova besplatno za pregled informacija.</p><a class='btn' href='#/movies'>Pogledaj filmove</a></div><div class='movie-poster'><div class='image-holder'>Poster</div></div></section>`,
+      '/gallery': `<h1>Galerija</h1><div class='gallery-grid'><div class='movie-poster'><div class='image-holder'>Slika 1</div></div><div class='movie-poster'><div class='image-holder'>Slika 2</div></div><div class='movie-poster'><div class='image-holder'>Slika 3</div></div></div>`,
+      '/movies': `<h1>Filmovi</h1><table><thead><tr><th>Naziv</th><th>Žanr</th><th>Godina</th></tr></thead><tbody><tr><td>Film 1</td><td>Akcija</td><td>2023</td></tr><tr><td>Film 2</td><td>Komedija</td><td>2024</td></tr></tbody></table>`,
+      '/about': `<h1>O nama</h1><p>FilmFree je projekat za prikaz informacija o filmovima.</p><ul><li>Kvalitetni sadržaji</li><li>Velika baza filmova</li><li>Besplatno pregledanje</li></ul>`,
+      '/contact': `<h1>Kontakt</h1><form><label>Ime<input type='text' name='ime' required></label><label>Email<input type='email' name='email' required></label><label>Telefon<input type='tel' name='telefon'></label><label>Datum<input type='date' name='datum'></label><label>Vreme<input type='time' name='vreme'></label><label>Žanr<select name='zanr'><option>Akcija</option><option>Komedija</option></select></label><label>Omiljeni format:<input type='radio' name='format' value='HD'>HD <input type='radio' name='format' value='4K'>4K</label><label>Newsletter<input type='checkbox' name='newsletter'> Želim da dobijam vesti</label><label>Fajl<input type='file' name='fajl'></label><label>Poruka<textarea name='poruka'></textarea></label><button type='submit'>Pošalji</button></form>`
+    };
+
+    function router(){
+      const hash=location.hash.replace('#','')||'/';
+      document.querySelectorAll('nav a').forEach(a=>{
+        a.classList.toggle('active',a.getAttribute('href')==='#'+hash);
+      });
+      document.getElementById('app').innerHTML=routes[hash]||'<h1>Stranica nije pronađena</h1>';
+    }
+    window.addEventListener('hashchange',router);
+    window.addEventListener('load',router);
+  </script>
+</body>
+</html>
